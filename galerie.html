@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie Photos Interactive</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        figure {
+            margin: 0;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        figure:hover {
+            border-color: #007bff;
+            transform: scale(1.05);
+        }
+        figure:focus {
+            outline: 3px solid #ff6b6b;
+            border-color: #ff6b6b;
+        }
+        img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        figcaption {
+            padding: 10px;
+            background: #f8f9fa;
+            text-align: center;
+            font-weight: bold;
+        }
+        .highlight {
+            background-color: #e3f2fd;
+            border-color: #2196f3 !important;
+        }
+    </style>
+</head>
+<body>
+    <h1>Ma Galerie de Photos</h1>
+    <div class="gallery" id="gallery"></div>
+
+    <script>
+        const images = [
+            {src: "https://picsum.photos/400/300?1", alt: "Paysage montagneux avec des arbres et un ciel bleu"},
+            {src: "https://picsum.photos/400/300?2", alt: "Plage tropicale avec des vagues et des cocotiers"},
+            {src: "https://picsum.photos/400/300?3", alt: "Ville moderne avec des gratte-ciel la nuit"},
+            {src: "https://picsum.photos/400/300?4", alt: "Forêt dense avec des rayons de soleil traversant les arbres"},
+            {src: "https://picsum.photos/400/300?5", alt: "Desert avec des dunes de sable et un ciel étoilé"},
+            {src: "https://picsum.photos/400/300?6", alt: "Lac de montagne reflétant les sommets enneigés"}
+        ];
+
+        function handleMouseOver(event) {
+            event.currentTarget.classList.add('highlight');
+        }
+
+        function handleMouseLeave(event) {
+            event.currentTarget.classList.remove('highlight');
+        }
+
+        function handleFocus(event) {
+            event.currentTarget.classList.add('highlight');
+        }
+
+        function handleBlur(event) {
+            event.currentTarget.classList.remove('highlight');
+        }
+
+        function addTabindex() {
+            console.log("Ajout des attributs tabindex...");
+            const figures = document.querySelectorAll('figure');
+            for (let i = 0; i < figures.length; i++) {
+                figures[i].setAttribute('tabindex', '0');
+            }
+        }
+
+        function initGallery() {
+            const gallery = document.getElementById('gallery');
+            
+            images.forEach((image, index) => {
+                const figure = document.createElement('figure');
+                
+                const img = document.createElement('img');
+                img.src = image.src;
+                img.alt = image.alt;
+                
+                const figcaption = document.createElement('figcaption');
+                figcaption.textContent = `Image ${index + 1}`;
+                
+                figure.appendChild(img);
+                figure.appendChild(figcaption);
+                
+                figure.addEventListener('mouseover', handleMouseOver);
+                figure.addEventListener('mouseleave', handleMouseLeave);
+                figure.addEventListener('focus', handleFocus);
+                figure.addEventListener('blur', handleBlur);
+                
+                gallery.appendChild(figure);
+            });
+            
+            addTabindex();
+        }
+
+        window.onload = initGallery;
+    </script>
+</body>
+</html>
+//ISMAIL IBOURANE
